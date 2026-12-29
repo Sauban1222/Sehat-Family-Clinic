@@ -1,0 +1,6 @@
+{
+  "name": "Sehat Family Clinic",
+  "description": "Accessible, lightweight, single-page healthcare website for Sehat Family Clinic in Gujranwala, Punjab, Pakistan with service filtering and WhatsApp appointment booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
