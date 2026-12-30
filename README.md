@@ -2,6 +2,9 @@
 
 A fast, mobile-first one-page clinic website built for **Front-End Web Development Internship — Variant C** (Gujranwala, Pakistan). It is designed for families and older patients browsing on slow 3G phones, with a clear **Book on WhatsApp** flow, readable `18px+` text, large `48px+` tap targets, and zero hover-only content.
 
+- **Live Demo:** https://sehat-family-clinic.vercel.app/
+- **GitHub Repository:** https://github.com/Sauban1222/Sehat-Family-Clinic
+
 > **Placeholder notice:** Phone/WhatsApp number (`+92 300 0000000`), address, hours, doctor/department notes, and PKR fees are sample placeholders for demo purposes. Update them in `src/data/clinicData.ts` before real-world use.
 
 ---
