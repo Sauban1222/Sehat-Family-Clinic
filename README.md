@@ -1,87 +1,108 @@
-# Sehat Family Clinic — Accessible, Fast One-Page Website (Variant C)
+# Sehat Family Clinic
 
-A modern, mobile-first healthcare website for **Sehat Family Clinic** in Gujranwala, Pakistan. Built with React, TypeScript, Tailwind CSS v4, and Vite — engineered for **slow 3G phones** and **older patients** (`18px` minimum body text, `48px` minimum tap targets, and zero hover-only content).
+A fast, mobile-first one-page clinic website built for **Front-End Web Development Internship — Variant C** (Gujranwala, Pakistan). It is designed for families and older patients browsing on slow 3G phones, with a clear **Book on WhatsApp** flow, readable `18px+` text, large `48px+` tap targets, and zero hover-only content.
 
-> **Placeholder Notice:** All consultation fees, opening hours, practitioner profiles, street address, map link, and the phone/WhatsApp number (`+92 300 0000000`) are unverified demonstration placeholders. Replace them inside `src/data/clinicData.ts` before real-world use.
-
----
-
-## Key Features
-
-- **Modern Royal-Blue & White Design:** Crisp, trustworthy healthcare aesthetic with a custom sculpted brand emblem (also wired as the URL favicon).
-- **8 Sample Services & Clear Fees:** Organized across `General` (4), `Dental` (2), and `Skin` (2) with tabular PKR fees, plain-English descriptions, and direct **Book on WhatsApp** links.
-- **Interactive Filtering & Search:** Keyboard-accessible `All`, `General`, `Dental`, and `Skin` filter tabs with live `aria-live` count announcements, instant search, and department photography.
-- **Interactive WhatsApp Booking Builder:** Pick a department, service, preferred day, time window, and optional patient note to preview a formatted message, open WhatsApp directly, or copy it in one tap.
-- **Older-User Accessibility:** Minimum `18px` body text, `48px+` touch targets, surface-aware `3px` visible keyboard focus rings (blue on light, white on blue/navy), `prefers-reduced-motion` support, and WCAG AA+ contrast.
-- **Slow-3G Performance Discipline:**
-  - All 5 photographs compressed to **141 KB total WebP** (down from 3.1 MB — **>95% reduction**) with progressive JPEG fallbacks (`260 KB` total).
-  - Hero WebP preloaded with `fetchpriority="high"`; below-the-fold images lazy-loaded with explicit `width`/`height` attributes (zero layout shift).
-  - Only **2 lean Google Fonts** (`Plus Jakarta Sans` + `DM Sans`) with exact weights, `preconnect`, and `display=swap`.
-  - No animation libraries, carousels, map iframes, or autoplay media.
+> **Placeholder notice:** Phone/WhatsApp number (`+92 300 0000000`), address, hours, doctor/department notes, and PKR fees are sample placeholders for demo purposes. Update them in `src/data/clinicData.ts` before real-world use.
 
 ---
 
-## Project Structure
+## Tech Stack
+
+- **React 19** + **TypeScript**
+- **Vite 8** (build tool & dev server)
+- **Tailwind CSS v4** (utility styling & theme tokens)
+- **lucide-react** (lightweight tree-shaken UI icons)
+- **WebP + progressive JPEG** images (optimized with explicit `width`/`height`)
+- **Google Fonts:** `Plus Jakarta Sans` & `DM Sans` (lean weights, `display=swap`)
+
+---
+
+## Setup Steps
+
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
+2. **Start the local dev server**
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:3000`.
+3. **Check TypeScript & build for production**
+   ```bash
+   npm run lint
+   npm run build
+   ```
+4. **Preview the production build**
+   ```bash
+   npm run preview
+   ```
+
+---
+
+## Screenshots
+
+### Desktop (1440px)
+![Desktop Hero](./screenshots/desktop-hero.png)
+![Desktop Services & Filters](./screenshots/desktop-services.png)
+
+### Mobile (360px)
+| Hero (`360px`) | Services — Dental Filter (`360px`) |
+| :---: | :---: |
+| ![Mobile Hero](./screenshots/mobile-360-hero.png) | ![Mobile Services Dental Filter](./screenshots/mobile-360-services-dental.png) |
+
+Full-page captures are also included in the `screenshots/` folder:
+- `screenshots/desktop-full.png`
+- `screenshots/mobile-360-full.png`
+
+---
+
+## What's Inside (Short Explanation)
+
+- **Hero & Quick Actions:** Clear headline, primary **Book on WhatsApp** button, **View Services & Fees** anchor, one-tap phone copy card, and sample clinic hours.
+- **8 Services & Interactive Filter:** Filterable across **All (8)**, **General (4)**, **Dental (2)**, and **Skin (2)** with instant text search, live result count (`aria-live="polite"`), and readable tabular PKR fees.
+- **WhatsApp Booking Builder:** Pick a department, service, day, time window, and optional note to preview and send a pre-filled WhatsApp message (or copy it in one tap).
+- **Timings, Location & FAQ:** Highlighted current-day sample hours, direct Google Maps link, expandable FAQ accordion, and honest placeholder notices.
+- **Custom Logo & Favicon:** Crisp SVG emblem displayed in the navbar, footer, and browser tab (`public/favicon.svg`).
+
+---
+
+## Detail Notes (Performance, Accessibility & Trade-offs)
+
+- **Slow-3G Performance:** All 5 photos were resized to display dimensions, stripped of metadata, and compressed to **141 KB total WebP** (down from 3.1 MB — over 95% smaller) with progressive JPEG fallbacks (`264 KB` total). The hero WebP uses `preload` and `fetchpriority="high"`; below-the-fold photos use lazy loading with explicit dimensions to prevent layout shift.
+- **What I Deliberately Left Out:** Heavy animation libraries, carousels, embedded Google Maps iframes, autoplay video, and custom backend/auth databases. Using a direct Google Maps link and a client-side WhatsApp message builder keeps load times fast and matches how a small clinic actually confirms appointments.
+- **Accessibility & Older Visitors:**
+  - Minimum **`18px` body text** across the page.
+  - All **53 interactive controls** tested at `360px` are **`>= 48px` tall**.
+  - **Zero horizontal overflow** at `360px` and `1440px`.
+  - **No information hidden behind hover** — everything works by direct tap or click.
+  - Surface-aware `3px` keyboard focus rings (royal blue on light backgrounds, crisp white on blue/navy sections) and `prefers-reduced-motion` support.
+- **Extra Decision Note:** A standalone 229-word summary is also included in `DECISION-NOTE.md`.
+
+---
+
+## Updating Real Clinic Info
+
+Edit **`src/data/clinicData.ts`** to replace `whatsappDigits`, `phoneDisplay`, `isPlaceholderNumber` (set to `false` once real), `addressPlaceholder`, `mapsUrl`, `hours`, `DEPARTMENTS`, and `SERVICES`.
+
+---
+
+## Project Folder Map
 
 ```text
-├── index.html                           # Lean font loading, favicon, hero preload, SEO metadata
+├── index.html                  # Fonts, favicon, hero preload, meta tags
 ├── public/
-│   ├── favicon.svg                      # Sculpted brand emblem for browser tab
-│   └── images/                          # Optimized WebP (141 KB total) + progressive JPEG fallbacks
+│   ├── favicon.svg             # Browser tab logo
+│   └── images/                 # Optimized WebP & progressive JPEG images
+├── screenshots/                # Desktop & 360px mobile screenshots
 ├── src/
-│   ├── data/clinicData.ts               # Centralized config, sample services, hours, FAQs & WA builder
-│   ├── components/
-│   │   ├── Navbar.tsx                   # 3-zone sticky header + accessible mobile drawer
-│   │   ├── HeroSection.tsx              # Hero split, quick-call copy card & live sample hours card
-│   │   ├── ServicesSection.tsx          # Royal-blue band, dept filters, search & fee cards
-│   │   ├── AboutSection.tsx             # Clinic overview + 3-step booking guide
-│   │   ├── CareTeamSection.tsx          # Honest placeholder department profiles
-│   │   ├── BookingAndContactSection.tsx # Interactive WA builder, hours table & directions
-│   │   ├── FaqSection.tsx               # Accessible click-to-expand FAQ accordion
-│   │   └── Footer.tsx                   # Deep-navy footer with links & placeholder notice
-│   ├── App.tsx                          # Scroll-spy nav & booking state coordination
-│   └── index.css                        # Tailwind v4 theme, 18px base, focus-visible rings
-├── DECISION-NOTE.md                     # Performance & trade-off decision note (150–250 words)
+│   ├── data/clinicData.ts      # Config, 8 services, hours, FAQs & WA helper
+│   ├── components/             # Navbar, Hero, Services, About, CareTeam, Booking, FAQ, Footer
+│   ├── App.tsx                 # Scroll-spy nav & booking state
+│   └── index.css               # Tailwind v4 theme, 18px base & focus rings
+├── DECISION-NOTE.md            # Short 229-word decision note
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
 └── README.md
 ```
-
----
-
-## Running Locally
-
-```bash
-npm install
-npm run dev
-```
-
-Open `http://localhost:3000`. To verify the production build and TypeScript check:
-
-```bash
-npm run lint
-npm run build
-```
-
----
-
-## Configuring Real Clinic Details
-
-Open **`src/data/clinicData.ts`** and update `CLINIC_CONFIG`:
-
-- `whatsappDigits`: Real clinic number with country code, digits only (e.g. `"923001234567"`).
-- `phoneDisplay`: Human-readable phone string.
-- `isPlaceholderNumber`: Set to `false` to hide the placeholder notice.
-- `addressPlaceholder` and `mapsUrl`: Replace with the verified clinic street address and Google Maps link.
-- `hours`, `SERVICES`, and `DEPARTMENTS`: Replace sample timings, PKR fees, and placeholder practitioner profiles.
-
----
-
-## Testing Checklist (`360px` & Desktop)
-
-- [ ] Zero horizontal overflow at `320px`, `360px`, `390px`, `768px`, and `1440px`.
-- [ ] All body copy renders at `>= 18px` and all interactive buttons/links are `>= 48px` tall.
-- [ ] Filters display `8` (All), `4` (General), `2` (Dental), and `2` (Skin) items accurately.
-- [ ] Instant search filters services and displays a working `Show All Services` reset button when empty.
-- [ ] Clicking **Request Slot** pre-fills the service in the WhatsApp Booking Builder and scrolls cleanly.
-- [ ] **Book on WhatsApp** URL-encodes the selected service, sample fee, day, time window, and notes correctly.
-- [ ] Keyboard `Tab` shows crisp blue or white focus rings on every control.
-- [ ] Hero WebP loads immediately and below-the-fold images lazy-load with zero console errors.
