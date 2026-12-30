@@ -40,7 +40,3 @@ I deliberately left out heavy animation libraries, carousels, icon packs beyond 
 For media, all five photographs were resized to display-matched dimensions, stripped of metadata, and compressed into WebP files totaling 141 KB (down from 3.1 MB of unoptimized JPEGs — over 95% smaller), paired with progressive JPEG fallbacks. The hero image uses `preload` and `fetchpriority="high"`, while below-the-fold images load lazily with explicit `width` and `height` attributes to prevent layout shift.
 
 Typography is limited to two lean Google Fonts (`Plus Jakarta Sans` and `DM Sans`) with only essential weights, `preconnect`, and `display=swap`. Body copy stays at 18px minimum, every tap target is at least 48px tall, no information is hidden behind hover, and focus rings switch between royal blue and white to preserve contrast across light and dark sections.
-
----
-
-> **Note on sample data:** Consultation fees, clinic timings, practitioner notes, street address, map link, and the phone/WhatsApp number (`+92 300 0000000`) are placeholder demo values stored in `src/data/clinicData.ts` for preview purposes.
