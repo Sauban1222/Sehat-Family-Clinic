@@ -1,11 +1,9 @@
 # Performance & Engineering Decision Note
 
-Sehat Family Clinic serves families and older visitors who often browse on budget Android phones and slow 3G connections. Every technical decision prioritized fast first paint, effortless readability, and dependable interactions over decorative complexity.
+Sehat Family Clinic serves families and older patients in Gujranwala who frequently browse on budget smartphones over slow 3G connections. Every technical and visual choice prioritized fast first paint, clear readability, and dependable tap interactions over decorative bloat.
 
-Heavy JavaScript frameworks, CSS component libraries, icon kits, embedded map iframes, and autoplay media were deliberately excluded. A focused family clinic website does not require megabytes of client-side runtime code. Writing semantic HTML5, one clean stylesheet, and a small vanilla ES6 script keeps parsing near-instant and ensures service names and fees remain accessible even if scripts fail.
+I deliberately left out heavy animation libraries, carousels, icon packs beyond tree-shaken UI icons, embedded Google Maps iframes, autoplay video, and client-side authentication or databases. An embedded map iframe alone adds hundreds of kilobytes and delays interactivity; a direct Google Maps link gives patients faster turn-by-turn directions at zero payload cost. Likewise, appointment booking uses a lightweight client-side WhatsApp message builder rather than a fragile custom backend, because clinic confirmations happen directly on WhatsApp.
 
-All five clinic photographs were resized to display-matched dimensions, stripped of metadata, and compressed into modern WebP assets totaling just 167 KB alongside progressive JPEG fallbacks. Below-the-fold images use lazy loading with explicit dimensions to eliminate layout shifts, while the hero image prioritizes immediate fetch.
+For media, all five photographs were resized to display-matched dimensions, stripped of metadata, and compressed into WebP files totaling 141 KB (down from 3.1 MB of unoptimized JPEGs — over 95% smaller), paired with progressive JPEG fallbacks. The hero image uses `preload` and `fetchpriority="high"`, while below-the-fold images load lazily with explicit `width` and `height` attributes to prevent layout shift.
 
-Typography pairs only two lean Google Fonts (`Fraunces` for warm, reassuring headings and `Plus Jakarta Sans` for crisp legibility) with minimal weights, `preconnect`, `display=swap`, and system fallbacks. Body text stays at or above 18px with strong botanical-teal-on-alabaster contrast.
-
-Animations are limited to subtle color and underline transitions that respect `prefers-reduced-motion`. Together, these choices deliver a calm, trustworthy healthcare experience that opens swiftly on constrained mobile connections.
+Typography is limited to two lean Google Fonts (`Plus Jakarta Sans` and `DM Sans`) with only essential weights, `preconnect`, and `display=swap`. Body copy stays at 18px minimum, every tap target is at least 48px tall, no information is hidden behind hover, and focus rings switch between royal blue and white to preserve contrast across light and dark sections.

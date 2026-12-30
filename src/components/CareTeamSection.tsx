@@ -23,24 +23,24 @@ export default function CareTeamSection({
       <div className="mx-auto w-full max-w-[1260px] px-4 sm:px-8">
         <div className="grid gap-5 sm:gap-6 lg:grid-cols-[1fr_0.9fr] lg:items-end">
           <div>
-            <p className="text-[0.86rem] font-semibold text-[#155EEF] sm:text-[0.88rem]">
+            <p className="text-[1rem] font-semibold text-[#155EEF]">
               Care Team
-              <span aria-hidden="true" className="mx-2 text-[#94A9C7]">
+              <span aria-hidden="true" className="mx-2 text-[#8EA2BF]">
                 ·
               </span>
-              <span className="font-medium text-[#5A6D87]">
+              <span className="font-medium text-[#4A5C75]">
                 Placeholder Profiles
               </span>
             </p>
             <h2
               id="team-heading"
-              className="mt-2 text-[clamp(1.75rem,5vw,2.65rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#0B1A33]"
+              className="mt-2 text-[clamp(1.85rem,5vw,2.65rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[#0B1A33]"
             >
               Dedicated Care Across Every Department
             </h2>
           </div>
 
-          <p className="max-w-[52ch] text-[0.98rem] leading-[1.65] text-[#4A5C75] sm:text-[1.02rem] lg:justify-self-end">
+          <p className="max-w-[52ch] text-[1.125rem] leading-[1.65] text-[#3B4E6B] lg:justify-self-end">
             These entries are honest placeholders awaiting verified clinic staff
             names, qualifications, and consultation hours. Message us to check
             who is available before visiting.
@@ -53,7 +53,7 @@ export default function CareTeamSection({
             return (
               <article
                 key={dept.id}
-                className="flex h-full flex-col rounded-2xl border border-[#E3EAF5] bg-[#F8FAFE] p-5 transition-colors duration-150 hover:border-[#BFD5FF] hover:bg-white sm:p-7"
+                className="flex h-full flex-col rounded-2xl border border-[#DCE6F5] bg-[#F8FAFE] p-5 transition-colors duration-150 hover:border-[#BFD5FF] hover:bg-white sm:p-7"
               >
                 <span
                   aria-hidden="true"
@@ -62,26 +62,26 @@ export default function CareTeamSection({
                   <Icon className="h-6 w-6" />
                 </span>
 
-                <p className="mt-4 text-[0.82rem] font-semibold text-[#155EEF] sm:mt-5">
+                <p className="mt-4 text-[0.95rem] font-semibold text-[#155EEF] sm:mt-5">
                   {dept.name}
-                  <span aria-hidden="true" className="mx-1.5 text-[#A5B6CE]">
+                  <span aria-hidden="true" className="mx-1.5 text-[#9CB0CB]">
                     ·
                   </span>
-                  <span className="font-medium text-[#5A6D87]">Placeholder</span>
+                  <span className="font-medium text-[#4A5C75]">Placeholder</span>
                 </p>
 
-                <h3 className="mt-1 font-[family-name:var(--font-display)] text-[1.18rem] font-bold text-[#0B1A33] sm:text-[1.24rem]">
+                <h3 className="mt-1 font-[family-name:var(--font-display)] text-[1.28rem] font-bold text-[#0B1A33]">
                   {dept.practitionerPlaceholder}
                 </h3>
 
-                <p className="mt-2.5 flex-grow text-[0.95rem] leading-[1.6] text-[#4A5C75] sm:text-[0.96rem]">
+                <p className="mt-2.5 flex-grow text-[1.125rem] leading-[1.65] text-[#3B4E6B]">
                   {dept.practitionerBio}
                 </p>
 
                 <button
                   type="button"
                   onClick={() => onAskDepartment(dept.id)}
-                  className="mt-5 inline-flex min-h-[44px] w-fit cursor-pointer items-center gap-1.5 text-[0.93rem] font-semibold text-[#155EEF] transition-colors hover:text-[#0F4CD1] sm:mt-6"
+                  className="mt-5 inline-flex min-h-[48px] w-fit cursor-pointer items-center gap-2 rounded-lg pr-2 text-[1rem] font-semibold text-[#1353D8] transition-colors hover:text-[#0D3FA8] sm:mt-6"
                 >
                   Ask Availability
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

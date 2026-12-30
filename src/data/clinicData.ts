@@ -1,6 +1,13 @@
 export type DepartmentId = 'general' | 'dental' | 'skin';
 export type FilterId = 'all' | DepartmentId;
 
+export interface ResponsiveImage {
+  webp: string;
+  jpg: string;
+  width: number;
+  height: number;
+}
+
 export interface ClinicService {
   id: string;
   name: string;
@@ -9,7 +16,6 @@ export interface ClinicService {
   fee: string;
   feeAmount: number;
   description: string;
-  durationNote: string;
 }
 
 export interface DepartmentInfo {
@@ -17,7 +23,7 @@ export interface DepartmentInfo {
   name: string;
   shortName: string;
   tagline: string;
-  image: string;
+  image: ResponsiveImage;
   imageAlt: string;
   practitionerPlaceholder: string;
   practitionerBio: string;
@@ -55,9 +61,22 @@ export const CLINIC_CONFIG = {
   ],
 };
 
-export const HERO_IMAGES = {
-  team: '/src/assets/images/hero_clinic_team_1798562599674.jpg',
-  about: '/src/assets/images/clinic_about_care_1798562601010.jpg',
+export const HERO_IMAGES: {
+  team: ResponsiveImage;
+  about: ResponsiveImage;
+} = {
+  team: {
+    webp: '/images/hero-team.webp',
+    jpg: '/images/hero-team.jpg',
+    width: 1080,
+    height: 806,
+  },
+  about: {
+    webp: '/images/clinic-about.webp',
+    jpg: '/images/clinic-about.jpg',
+    width: 920,
+    height: 687,
+  },
 };
 
 export const DEPARTMENTS: DepartmentInfo[] = [
@@ -65,8 +84,14 @@ export const DEPARTMENTS: DepartmentInfo[] = [
     id: 'general',
     name: 'General Healthcare',
     shortName: 'General',
-    tagline: 'Everyday consultations, routine checkups, blood pressure checks, and child care.',
-    image: '/src/assets/images/service_dept_general_1798562601022.jpg',
+    tagline:
+      'Everyday consultations, routine checkups, blood pressure checks, and child care.',
+    image: {
+      webp: '/images/dept-general.webp',
+      jpg: '/images/dept-general.jpg',
+      width: 760,
+      height: 567,
+    },
     imageAlt:
       'Modern general medicine consultation desk with navy stethoscope and digital blood pressure monitor',
     practitionerPlaceholder: '[General Practitioner Name]',
@@ -77,8 +102,14 @@ export const DEPARTMENTS: DepartmentInfo[] = [
     id: 'dental',
     name: 'Dental Care',
     shortName: 'Dental',
-    tagline: 'Calm oral examinations, gum guidance, and gentle routine teeth cleaning.',
-    image: '/src/assets/images/service_dept_dental_1798562601353.jpg',
+    tagline:
+      'Calm oral examinations, gum guidance, and gentle routine teeth cleaning.',
+    image: {
+      webp: '/images/dept-dental.webp',
+      jpg: '/images/dept-dental.jpg',
+      width: 760,
+      height: 567,
+    },
     imageAlt:
       'Spotless modern dental care suite with ivory chair, oak cabinetry, and soft daylight',
     practitionerPlaceholder: '[Dental Practitioner Name]',
@@ -89,8 +120,14 @@ export const DEPARTMENTS: DepartmentInfo[] = [
     id: 'skin',
     name: 'Skin Care',
     shortName: 'Skin',
-    tagline: 'Private, respectful consultations and routine assessments for common skin concerns.',
-    image: '/src/assets/images/service_dept_skin_1798562601096.jpg',
+    tagline:
+      'Private, respectful consultations and routine assessments for common skin concerns.',
+    image: {
+      webp: '/images/dept-skin.webp',
+      jpg: '/images/dept-skin.jpg',
+      width: 760,
+      height: 567,
+    },
     imageAlt:
       'Minimalist frosted and white skincare bottles arranged on marble beside a clinical mirror',
     practitionerPlaceholder: '[Skin Practitioner Name]',
@@ -109,7 +146,6 @@ export const SERVICES: ClinicService[] = [
     feeAmount: 1000,
     description:
       'Everyday medical consultation for common health concerns and general wellbeing.',
-    durationNote: 'Sample fee · Approx. 15–20 min',
   },
   {
     id: 'family-checkup',
@@ -120,7 +156,6 @@ export const SERVICES: ClinicService[] = [
     feeAmount: 1500,
     description:
       'Routine health assessment and practical preventive care guidance for adults and families.',
-    durationNote: 'Sample fee · Approx. 25–30 min',
   },
   {
     id: 'blood-pressure-check',
@@ -131,7 +166,6 @@ export const SERVICES: ClinicService[] = [
     feeAmount: 300,
     description:
       'Simple blood pressure measurement accompanied by basic everyday health guidance.',
-    durationNote: 'Sample fee · Walk-in friendly',
   },
   {
     id: 'child-consultation',
@@ -142,7 +176,6 @@ export const SERVICES: ClinicService[] = [
     feeAmount: 1200,
     description:
       'Calm, attentive general healthcare consultation tailored for younger patients.',
-    durationNote: 'Sample fee · Approx. 20 min',
   },
   {
     id: 'dental-consultation',
@@ -153,7 +186,6 @@ export const SERVICES: ClinicService[] = [
     feeAmount: 800,
     description:
       'Initial oral examination and clear guidance for maintaining healthy teeth and gums.',
-    durationNote: 'Sample fee · Approx. 20 min',
   },
   {
     id: 'teeth-cleaning',
@@ -164,7 +196,6 @@ export const SERVICES: ClinicService[] = [
     feeAmount: 2000,
     description:
       'Gentle routine teeth cleaning and everyday oral hygiene support.',
-    durationNote: 'Sample fee · Approx. 30–40 min',
   },
   {
     id: 'skin-consultation',
@@ -175,7 +206,6 @@ export const SERVICES: ClinicService[] = [
     feeAmount: 1200,
     description:
       'Respectful, private consultation for common everyday skin concerns.',
-    durationNote: 'Sample fee · Approx. 20 min',
   },
   {
     id: 'basic-skin-assessment',
@@ -186,7 +216,6 @@ export const SERVICES: ClinicService[] = [
     feeAmount: 1500,
     description:
       'Initial skin evaluation and clear guidance on appropriate routine care.',
-    durationNote: 'Sample fee · Approx. 25 min',
   },
 ];
 

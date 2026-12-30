@@ -105,7 +105,7 @@ export default function Navbar({ activeSection, onBookClick }: NavbarProps) {
       if (e.key === 'Escape') setMenuOpen(false);
     };
     const handleResize = () => {
-      if (window.innerWidth >= 960) setMenuOpen(false);
+      if (window.innerWidth >= 1024) setMenuOpen(false);
     };
     window.addEventListener('keydown', handleKey);
     window.addEventListener('resize', handleResize);
@@ -121,25 +121,25 @@ export default function Navbar({ activeSection, onBookClick }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E5ECF6] bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[62px] w-full max-w-[1260px] items-center justify-between gap-3 px-4 sm:h-[74px] sm:gap-6 sm:px-8 min-[960px]:gap-8">
+      <div className="mx-auto flex h-[68px] w-full max-w-[1260px] items-center justify-between gap-3 px-4 sm:h-[78px] sm:gap-6 sm:px-8 lg:gap-8">
         {/* Zone 1: Brand wordmark */}
         <a
           href="#home"
-          className="group flex min-w-0 shrink items-center gap-2.5 whitespace-nowrap text-[#0B1A33] no-underline sm:gap-3"
+          className="inline-flex min-h-[48px] min-w-0 shrink items-center gap-2.5 whitespace-nowrap text-[#0B1A33] no-underline sm:gap-3"
           aria-label={`${CLINIC_CONFIG.name} — Home`}
         >
           <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center sm:h-[38px] sm:w-[38px]">
             <BrandMark size={38} />
           </span>
-          <span className="truncate font-[family-name:var(--font-display)] text-[1.03rem] tracking-[-0.03em] sm:text-[1.22rem]">
-            <span className="font-extrabold text-[#155EEF]">Sehat</span>{' '}
+          <span className="truncate font-[family-name:var(--font-display)] text-[1.05rem] tracking-[-0.03em] sm:text-[1.24rem]">
+            <span className="font-bold text-[#155EEF]">Sehat</span>{' '}
             <span className="font-semibold text-[#0B1A33]">Family Clinic</span>
           </span>
         </a>
 
         {/* Zone 2: 5 concise single-line nav links */}
         <nav
-          className="hidden items-center gap-7 min-[960px]:flex"
+          className="hidden items-center gap-6 lg:flex"
           aria-label="Primary navigation"
         >
           {NAV_LINKS.map((link) => {
@@ -149,16 +149,16 @@ export default function Navbar({ activeSection, onBookClick }: NavbarProps) {
                 key={link.id}
                 href={`#${link.id}`}
                 aria-current={isActive ? 'true' : undefined}
-                className={`relative shrink-0 whitespace-nowrap py-2 text-[0.95rem] font-medium transition-colors duration-150 ${
+                className={`relative inline-flex min-h-[48px] shrink-0 items-center whitespace-nowrap px-1 text-[1rem] font-medium transition-colors duration-150 ${
                   isActive
                     ? 'text-[#155EEF]'
-                    : 'text-[#42526B] hover:text-[#0B1A33]'
+                    : 'text-[#3B4E6B] hover:text-[#0B1A33]'
                 }`}
               >
                 {link.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#155EEF] transition-transform duration-200 ${
+                  className={`absolute inset-x-1 bottom-2 h-[2px] rounded-full bg-[#155EEF] transition-transform duration-200 ${
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -167,14 +167,14 @@ export default function Navbar({ activeSection, onBookClick }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Primary action + mobile toggle */}
+        {/* Zone 3: Single clear primary action + 48px mobile toggle */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={onBookClick}
-            className="hidden min-h-[44px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-lg bg-[#155EEF] px-5 py-2.5 text-[0.93rem] font-semibold text-white transition-colors duration-150 hover:bg-[#0F4CD1] active:translate-y-px min-[960px]:inline-flex"
+            className="hidden min-h-[48px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl bg-[#155EEF] px-5 py-2.5 text-[1rem] font-semibold text-white transition-colors duration-150 hover:bg-[#0F4CD1] active:translate-y-px lg:inline-flex"
           >
-            Book Appointment
+            Book on WhatsApp
           </button>
 
           <button
@@ -183,9 +183,9 @@ export default function Navbar({ activeSection, onBookClick }: NavbarProps) {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[#D4DFEE] bg-white text-[#0B1A33] transition-colors hover:bg-[#F4F8FF] min-[960px]:hidden"
+            className="inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl border border-[#C7D7EE] bg-white text-[#0B1A33] transition-colors hover:bg-[#F4F8FF] lg:hidden"
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
@@ -196,11 +196,11 @@ export default function Navbar({ activeSection, onBookClick }: NavbarProps) {
           <div
             aria-hidden="true"
             onClick={() => setMenuOpen(false)}
-            className="fixed inset-0 top-[62px] z-30 bg-[#0B1A33]/25 backdrop-blur-[1px] sm:top-[74px] min-[960px]:hidden"
+            className="fixed inset-0 top-[68px] z-30 bg-[#0B1A33]/30 backdrop-blur-[1px] sm:top-[78px] lg:hidden"
           />
           <div
             id="mobile-nav-drawer"
-            className="relative z-40 max-h-[calc(100dvh-62px)] overflow-y-auto border-t border-[#E5ECF6] bg-white px-4 pb-6 pt-2 shadow-xl sm:max-h-[calc(100dvh-74px)] sm:px-6 min-[960px]:hidden"
+            className="relative z-40 max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-[#E5ECF6] bg-white px-4 pb-6 pt-2 shadow-xl sm:max-h-[calc(100dvh-78px)] sm:px-6 lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col">
               {NAV_LINKS.map((link) => {
@@ -210,13 +210,13 @@ export default function Navbar({ activeSection, onBookClick }: NavbarProps) {
                     key={link.id}
                     href={`#${link.id}`}
                     onClick={handleNavClick}
-                    className={`flex min-h-[50px] items-center justify-between border-b border-[#EEF3F9] text-[1.02rem] font-medium ${
+                    className={`flex min-h-[54px] items-center justify-between border-b border-[#EBF0F7] text-[1.125rem] font-medium ${
                       isActive ? 'text-[#155EEF]' : 'text-[#0B1A33]'
                     }`}
                   >
                     <span>{link.label}</span>
                     {isActive && (
-                      <span className="text-[0.78rem] font-semibold text-[#155EEF]">
+                      <span className="text-[0.95rem] font-semibold text-[#155EEF]">
                         Current
                       </span>
                     )}
@@ -230,9 +230,9 @@ export default function Navbar({ activeSection, onBookClick }: NavbarProps) {
                 setMenuOpen(false);
                 onBookClick();
               }}
-              className="mt-4 inline-flex min-h-[50px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#155EEF] px-5 py-3 text-[1rem] font-semibold text-white transition-colors hover:bg-[#0F4CD1]"
+              className="mt-5 inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#155EEF] px-6 py-3 text-[1.125rem] font-semibold text-white transition-colors hover:bg-[#0F4CD1]"
             >
-              Book Appointment
+              Book on WhatsApp
             </button>
           </div>
         </>

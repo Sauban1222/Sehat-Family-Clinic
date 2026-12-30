@@ -23,10 +23,16 @@
   }
 
   html {
-    scroll-padding-top: 76px;
+    scroll-padding-top: 78px;
     font-family: var(--font-sans);
     color: var(--color-navy-900);
     background-color: #ffffff;
+  }
+
+  /* Variant C constraint: minimum 18px body text for older readers */
+  body {
+    font-size: 1.125rem;
+    line-height: 1.65;
   }
 
   h1,
@@ -44,10 +50,23 @@
     touch-action: manipulation;
   }
 
+  /* High-contrast visible keyboard focus states on light surfaces */
   :focus-visible {
     outline: 3px solid #155eef;
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* High-contrast white focus ring on royal-blue and deep-navy surfaces */
+  .focus-on-dark :focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  /* Keep dark focus ring inside white cards nested within dark/blue bands */
+  .focus-on-light :focus-visible {
+    outline: 3px solid #0f4cd1;
+    outline-offset: 3px;
   }
 }
 
